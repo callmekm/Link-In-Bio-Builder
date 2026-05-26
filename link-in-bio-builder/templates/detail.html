@@ -1,0 +1,112 @@
+{% extends "base.html" %}
+{% block title %}{{ page.title }} — Link-in-Bio{% endblock %}
+
+{% block content %}
+<!-- Public link-in-bio style profile -->
+<section class="bio-page">
+  <div class="bio-card">
+    {% if page.profile_image_url %}
+      <img src="{{ page.profile_image_url }}" alt="{{ page.title }}" class="bio-avatar">
+    {% else %}
+      <div class="bio-avatar bio-avatar-placeholder">{{ page.title[0] }}</div>
+    {% endif %}
+
+    <h1 class="bio-title">{{ page.title }}</h1>
+    <p class="bio-text">{{ page.bio }}</p>
+
+    {% if page.ai_bio %}
+      <p class="ai-tagline">
+        <span class="ai-badge">AI</span>
+        {{ page.ai_bio }}
+      </p>
+    {% endif %}
+
+    {% if ai_variants %}
+      <div class="ai-variants">
+        <p class="variants-label">Other AI variants (for demo):</p>
+        <ul>
+          {% for v in ai_variants %}
+            <li>{{ v }}</li>
+          {% endfor %}
+        </ul>
+      </div>
+    {% endif %}
+
+    {% if grouped_links %}
+      {% for category, links in grouped_links.items() %}
+        <div class="link-section">
+          <h2 class="link-category">{{ category }}</h2>
+          {% for link in links %}
+            <a href="{{ link.url }}" class="bio-link-btn" target="_blank" rel="noopener noreferrer">
+              {{ link.title }}
+            </a>
+          {% endfor %}
+        </div>
+      {% endfor %}
+    {% else %}
+      <p class="muted empty-links">No links yet — add your first link below.</p>
+    {% endif %}
+  </div>
+</section>
+
+<!-- AI generator (owner tools on same page for demo simplicity) -->
+<section class="card admin-panel">
+  <h2>AI Tagline Generator</h2>
+  <p class="muted">Improve your bio with AI. Result is saved and shown above.</p>
+  <form method="post" action="{{ url_for('ai_action') }}" class="ai-form">
+    <input type="hidden" name="page_id" value="{{ page.id }}">
+    <label for="style">Style</label>
+    <select name="style" id="style">
+      <option value="short">Short</option>
+      <option value="professional" selected>Professional</option>
+      <option value="fun">Fun</option>
+    </select>
+    <button type="submit" class="btn btn-primary">Generate / Improve Bio</button>
+  </form>
+</section>
+
+<!-- Add new link -->
+<section class="card admin-panel">
+  <h2>Add a Link</h2>
+  <form method="post" action="{{ url_for('links_new', id=page.id) }}" class="link-add-form" novalidate>
+    <div class="form-row">
+      <div class="form-group">
+        <label for="link_title">Link title *</label>
+        <input type="text" id="link_title" name="link_title" value="{{ link_form.link_title }}"
+               class="{% if link_errors.link_title %}input-error{% endif %}">
+        {% if link_errors.link_title %}
+          <p class="error-msg">{{ link_errors.link_title }}</p>
+        {% endif %}
+      </div>
+      <div class="form-group">
+        <label for="url">URL *</label>
+        <input type="url" id="url" name="url" value="{{ link_form.url }}"
+               placeholder="https://..."
+               class="{% if link_errors.url %}input-error{% endif %}">
+        {% if link_errors.url %}
+          <p class="error-msg">{{ link_errors.url }}</p>
+        {% endif %}
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label for="category">Category (optional)</label>
+        <select id="category" name="category">
+          <option value="">— Select —</option>
+          <option value="Social" {% if link_form.category == 'Social' %}selected{% endif %}>Social</option>
+          <option value="Work" {% if link_form.category == 'Work' %}selected{% endif %}>Work</option>
+          <option value="Projects" {% if link_form.category == 'Projects' %}selected{% endif %}>Projects</option>
+          <option value="Music" {% if link_form.category == 'Music' %}selected{% endif %}>Music</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="display_order">Display order</label>
+        <input type="number" id="display_order" name="display_order" value="{{ link_form.display_order }}" min="0">
+      </div>
+    </div>
+    <button type="submit" class="btn btn-primary">Add Link</button>
+  </form>
+</section>
+
+<p class="back-link"><a href="{{ url_for('items_list') }}">← Back to all pages</a></p>
+{% endblock %}

@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Home — Link-in-Bio Builder{% endblock %}
+
+{% block content %}
+<section class="hero">
+  <h1>Build your own Link-in-Bio page</h1>
+  <p class="lead">
+    Create a simple public mini profile with your bio, profile image, and all your important links
+    in one place — like Linktree, but built by you.
+  </p>
+  <a href="{{ url_for('items_new') }}" class="btn btn-primary">Create Page</a>
+  <a href="{{ url_for('items_list') }}" class="btn btn-secondary">Browse Pages</a>
+</section>
+
+<section class="features">
+  <div class="card">
+    <h3>Create</h3>
+    <p>Add a title, bio, optional image, and multiple links with categories and order.</p>
+  </div>
+  <div class="card">
+    <h3>List &amp; Share</h3>
+    <p>See every page you created and open a public detail view for each profile.</p>
+  </div>
+  <div class="card">
+    <h3>AI Tagline</h3>
+    <p>Generate a short, professional, or fun tagline with one click — works offline too.</p>
+  </div>
+</section>
+{% endblock %}

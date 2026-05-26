@@ -1,0 +1,4 @@
+Flask>=3.0.0
+Flask-SQLAlchemy>=3.1.0
+# Optional — only needed if you set OPENAI_API_KEY
+openai>=1.0.0

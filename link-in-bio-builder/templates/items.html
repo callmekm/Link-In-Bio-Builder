@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}All Pages — Link-in-Bio Builder{% endblock %}
+
+{% block content %}
+<section class="page-head">
+  <h1>All Link-in-Bio Pages</h1>
+  <a href="{{ url_for('items_new') }}" class="btn btn-primary">+ Create Page</a>
+</section>
+
+{% if pages %}
+  <div class="grid cards-grid">
+    {% for page in pages %}
+      <article class="card list-card">
+        {% if page.profile_image_url %}
+          <img src="{{ page.profile_image_url }}" alt="{{ page.title }}" class="avatar-thumb">
+        {% else %}
+          <div class="avatar-placeholder">{{ page.title[0] }}</div>
+        {% endif %}
+        <h2><a href="{{ url_for('items_detail', id=page.id) }}">{{ page.title }}</a></h2>
+        <p class="muted">{{ page.bio[:100] }}{% if page.bio|length > 100 %}…{% endif %}</p>
+        <p class="meta">{{ page.links|length }} link(s)</p>
+        <a href="{{ url_for('items_detail', id=page.id) }}" class="btn btn-secondary btn-block">View Page</a>
+      </article>
+    {% endfor %}
+  </div>
+{% else %}
+  <p class="empty-state">No pages yet. <a href="{{ url_for('items_new') }}">Create the first one!</a></p>
+{% endif %}
+{% endblock %}
